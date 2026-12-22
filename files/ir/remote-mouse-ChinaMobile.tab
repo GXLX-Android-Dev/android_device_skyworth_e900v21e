@@ -1,0 +1,71 @@
+#*********************************************************************************************************
+#this file is used to store key map table
+# custom_name:	  name of map table
+# custom_code:	  custom code for remote device
+# release_delay	  unit:ms.release will report from kernel to user layer after this period of time
+#			  from press or repeat triggered.
+###PARAS FOR MOUSE MODE:
+# fn_key_scancode: scancode of fn key which used to swith mode
+# cursor_left_scancode: scancode of left key
+# cursor_right_scancode:  scancode of right key
+# cursor_up_scancode: scancode of up key
+# cursor_down_scancode: scancode of down key
+# cursor_ok_scancode: scancode of ok key
+#************************************************************************************************************* 
+custom_name = nec-cursor-1
+custom_code = 0xdd22
+release_delay = 80
+
+fn_key_scancode = 0xf0
+cursor_left_scancode = 0x99
+cursor_right_scancode = 0xc1
+cursor_up_scancode = 0xca
+cursor_down_scancode = 0xd2
+cursor_ok_scancode = 0xce
+
+key_begin
+		0x87 11    #0
+		0x92 2     #1
+		0x93 3     #2
+		0xcc 4     #3
+		0x8e 5     #4
+		0x8f 6     #5
+		0xc8 7     #6
+		0x8a 8     #7
+		0x8b 9     #8
+		0xc4 10    #9
+		0xce 97    #DPAD_CENTER
+		0x95 15    #BACK
+		0xcb 14    #DEL
+		0xca 103   #DPAD_UP
+		0xd2 108   #DPAD_DOWN
+		0x99 105   #DPAD_LEFT
+		0xc1 106   #DPAD_RIGHT
+		0x80 104   #VOLUME_UP
+		0x88 102   #HOME
+		0x82 125   #MENU
+		0x81 109   #VOLUME_DOWN
+		0x5a 119   #MEDIA_PLAY_PAUSE
+		0x59 122   #MEDIA_PREVIOUS
+		0x52 128   #MEDIA_STOP
+		0x58 123   #MEDIA_NEXT
+		0x54 120   #MEDIA_FAST_FORWARD
+		0x55 121   #MEDIA_REWIND
+		0xdc 116   #POWER
+		0x9c 113   #VOLUME_MUTE
+		0x45 130   #ZOOM_IN
+		0x49 145   #TV_SHORTCUTKEY_DISPAYMODE==>PHOTO
+		0x0a 143   #TAB==>MUSIC
+		0x48 144	#FILE
+		0x07 146	#KODI
+		0x4d 70    #EXPLORER
+		0x0e 70   #TV_SHORTCUTKEY_VOICEMODE ==>EXPLORER
+		0x0f 142   #home M8 142 APP 
+		0x8d 141
+		0x03 127   #SEARCH
+		0x06 139   #SEARCH
+		0x44 140   #F10
+		0xf0 63
+		0x85 402	#ch_up
+		0x86 403	#ch_down
+key_end

@@ -1,0 +1,69 @@
+#*********************************************************************************************************
+#this file is used to store key map table
+# custom_name:	  name of map table
+# custom_code:	  custom code for remote device
+# release_delay	  unit:ms.release will report from kernel to user layer after this period of time
+#			  from press or repeat triggered.
+###PARAS FOR MOUSE MODE:
+# fn_key_scancode: scancode of fn key which used to swith mode
+# cursor_left_scancode: scancode of left key
+# cursor_right_scancode:  scancode of right key
+# cursor_up_scancode: scancode of up key
+# cursor_down_scancode: scancode of down key
+# cursor_ok_scancode: scancode of ok key
+#************************************************************************************************************* 
+custom_name = nec-cursor-test
+custom_code = 0xfe01
+release_delay = 80
+
+fn_key_scancode = 0x00
+cursor_left_scancode = 0x51
+cursor_right_scancode = 0x50
+cursor_up_scancode = 0x16
+cursor_down_scancode = 0x1a
+cursor_ok_scancode = 0x13
+
+key_begin
+		0x01 11    #0
+		0x4e 2     #1
+		0x0d 3     #2
+		0x0c 4     #3
+		0x4a 5     #4
+		0x09 6     #5
+		0x08 7     #6
+		0x46 8     #7
+		0x05 9     #8
+		0x04 10    #9
+		0x13 97    #DPAD_CENTER
+		0x19 15    #BACK
+		0x42 14    #DEL
+		0x16 103   #DPAD_UP
+		0x1a 108   #DPAD_DOWN
+		0x51 105   #DPAD_LEFT
+		0x50 106   #DPAD_RIGHT
+		0x18 104   #VOLUME_UP
+		0x11 102   #HOME
+		0x4c 125   #MENU
+		0x10 109   #VOLUME_DOWN
+		0x5a 119   #MEDIA_PLAY_PAUSE
+		0x59 122   #MEDIA_PREVIOUS
+		0x52 128   #MEDIA_STOP
+		0x58 123   #MEDIA_NEXT
+		0x54 120   #MEDIA_FAST_FORWARD
+		0x55 121   #MEDIA_REWIND
+		0x40 116   #POWER
+		0x41 113   #VOLUME_MUTE
+		0x45 130   #ZOOM_IN
+		0x49 145   #TV_SHORTCUTKEY_DISPAYMODE==>PHOTO
+		0x0a 143   #TAB==>MUSIC
+		0x48 144	#FILE
+		0x07 146	#KODI
+		0x4d 70    #EXPLORER
+		0x0e 70   #TV_SHORTCUTKEY_VOICEMODE ==>EXPLORER
+		0x0f 142   #home M8 142 APP 
+		0x43 141
+		0x03 127   #SEARCH
+		0x06 139   #SEARCH
+		0x44 140   #F10
+		0x00 63
+key_end

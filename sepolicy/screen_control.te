@@ -1,0 +1,2 @@
+type screen_control, domain;
+type screen_control_service, service_manager_type;

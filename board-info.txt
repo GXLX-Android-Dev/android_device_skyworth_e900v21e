@@ -1,0 +1,2 @@
+require board=e900v21e
+require version-bootloader=01.01.180822.145544

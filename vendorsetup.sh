@@ -1,0 +1,3 @@
+add_lunch_combo aosp_e900v21e-eng
+add_lunch_combo aosp_e900v21e-user
+add_lunch_combo aosp_e900v21e-userdebug

@@ -1,0 +1,118 @@
+# Skyworth E900V21E board init (derived from stock A7 init.amlogic.board.rc & init.amlogic.rc)
+import /vendor/etc/init/hw/init.amlogic.tb_detect.rc
+
+on early-init
+    loglevel 3
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor performance
+    write /sys/class/freq_limit/limit 0
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_dflt_freq 2016000
+    mount configfs configfs /sys/kernel/config
+
+    insmod /vendor/lib/modules/mali.ko mali_debug_level=2 mali_shared_mem_size=0x40000000
+
+on post-fs-data
+    mkdir /data/vendor/tee 0770 system system
+    insmod /vendor/lib/modules/cfg80211.ko
+    insmod /vendor/lib/modules/aml_hardware_dmx.ko
+
+on boot
+    setprop ro.radio.noril true
+    write /sys/class/freq_limit/limit 0
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_dflt_freq 2016000
+    write /sys/module/amports/parameters/def_vstreambuf_sizeM 10
+    write /sys/module/amports/parameters/def_4k_vstreambuf_sizeM 15
+
+    # Read-ahead tuning for eMMC / SD (from A7 init.amlogic.rc)
+    write /sys/block/mmcblk0/queue/read_ahead_kb 2048
+    write /sys/block/mmcblk1/queue/read_ahead_kb 2048
+
+    # Bluetooth / MT7668NSR SDIO (from A7 init.amlogic.rc)
+    chown bluetooth bluetooth /sys/class/rfkill/rfkill0/state
+    chown bluetooth bluetooth /sys/class/rfkill/rfkill0/type
+    chmod 0660 /sys/class/rfkill/rfkill0/state
+    chmod 0660 /sys/class/rfkill/rfkill0/type
+    chown bluetooth bluetooth /dev/stpbt
+    chmod 0664 /dev/stpbt
+    chown system wifi /dev/wifi_power
+    chmod 0660 /dev/wifi_power
+
+    # HDMI / CEC / Audio / Display (from A7 init.amlogic.rc)
+    chmod 666 /dev/cec
+    chmod 666 /dev/snd/timer
+    chmod 666 /sys/class/amhdmitx/amhdmitx0/config
+    chown system mediadrm /sys/class/amhdmitx/amhdmitx0/aud_ch
+    chmod 0664 /sys/class/amhdmitx/amhdmitx0/aud_ch
+    chown system mediadrm /sys/class/amhdmitx/amhdmitx0/aud_output_chs
+    chown system system /sys/class/display/mode
+    chown media system /sys/class/display/axis
+    chown system system /sys/class/amhdmitx/amhdmitx0/disp_mode
+    chown system system /sys/class/amhdmitx/amhdmitx0/cec_config
+    chown system system /sys/class/amhdmitx/amhdmitx0/phy_addr
+    chown system system /sys/class/amhdmitx/amhdmitx0/hpd_state
+    chown system system /sys/class/amhdmitx/amhdmitx0/cec
+    chown system system /sys/class/amhdmitx/amhdmitx0/cec_lang_config
+    chown system system /sys/class/amhdmitx/amhdmitx0/avmute
+    chmod 644 /sys/class/amhdmitx/amhdmitx0/avmute
+    chmod 666 /dev/block/env
+
+    # HDMI IN
+    chmod 666 /sys/class/sii9233a/port
+    chmod 666 /sys/class/sii9233a/enable
+    chmod 666 /sys/module/tvin_vdin/parameters/max_buf_num
+
+    # Video decoder tuning (from A7 init.amlogic.rc)
+    chown media system /sys/module/amvdec_h264/parameters/dec_control
+    chown media system /sys/module/amvdec_mpeg12/parameters/dec_control
+    chown media system /sys/module/amvdec_h264/parameters/error_recovery_mode
+    chown media system /sys/module/amvdec_h265/parameters/double_write_mode
+    chmod 666 /sys/module/amvdec_h265/parameters/double_write_mode
+    chown media system /sys/module/deinterlace/parameters/deinterlace_mode
+    chown media system /sys/module/di/parameters/bypass_hd
+    chown media system /sys/module/di/parameters/bypass_all
+    chown media system /sys/module/amvideo/parameters/smooth_sync_enable
+    chown media system /sys/class/vfm/map
+    chown media system /sys/class/tsync/pcr_recover
+
+on property:dev.bootcomplete=1
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor interactive
+    insmod /vendor/lib/modules/ddr_window_64.ko
+
+# IR remote tables (6 mouse tables from stock A7 init.amlogic.rc)
+service remotecfg /vendor/bin/remotecfg -c /vendor/etc/remote.cfg -t /vendor/etc/remote-mouse-mxq.tab
+    class main
+    oneshot
+
+service remotecfg1 /vendor/bin/remotecfg -c /vendor/etc/remote.cfg -t /vendor/etc/remote-mouse-ChinaMobile.tab
+    class main
+    oneshot
+
+service remotecfg2 /vendor/bin/remotecfg -c /vendor/etc/remote.cfg -t /vendor/etc/remote-mouseHHdf00.tab
+    class main
+    oneshot
+
+service remotecfg3 /vendor/bin/remotecfg -c /vendor/etc/remote.cfg -t /vendor/etc/remote-mouse-BJff00.tab
+    class main
+    oneshot
+
+service remotecfg4 /vendor/bin/remotecfg -c /vendor/etc/remote.cfg -t /vendor/etc/remote-mouse-94ca-01-common.tab
+    class main
+    oneshot
+
+service remotecfg5 /vendor/bin/remotecfg -c /vendor/etc/remote.cfg -t /vendor/etc/remote-mouse-d728.tab
+    class main
+    oneshot
+
+# MT7668NSR SDIO Bluetooth driver loader (from A7 init.amlogic.rc)
+service loadmtk /vendor/bin/insmod /vendor/lib/modules/btmtksdio.ko
+    disabled
+    oneshot
+
+service remtk /vendor/bin/rmmod /vendor/lib/modules/btmtksdio.ko
+    disabled
+    oneshot
+
+on property:bluetooth.btdriver.mtk=true
+    start loadmtk
+
+on property:bluetooth.btdriver.mtk=false
+    start remtk
