@@ -13,6 +13,9 @@ $(call inherit-product, device/google/atv/products/atv_base.mk)
 $(call inherit-product, device/khadas/common/products/tv/product_tv.mk)
 $(call inherit-product, device/skyworth/e900v21e/device.mk)
 
+# core_amlogic.mk overrides PRODUCT_LOCALES to en_US; restore the full locale set.
+$(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
+
 PRODUCT_NAME := aosp_e900v21e
 PRODUCT_DEVICE := e900v21e
 PRODUCT_BRAND := Skyworth
@@ -41,6 +44,10 @@ BOARD_RECOVERYIMAGE_PARTITION_SIZE := 25165824
 # WiFi & Bluetooth: MT7668NSR (SDIO combo)
 WIFI_MODULE := mt76x8_sdio
 include hardware/amlogic/wifi/configs/wifi.mk
+
+# wifi.mk sets BOARD_WLAN_DEVICE to the module name for modular builds,
+# but AOSP only selects the MTK legacy WiFi HAL for the "MediaTek" value.
+BOARD_WLAN_DEVICE := MediaTek
 
 BOARD_HAVE_BLUETOOTH := true
 BLUETOOTH_MODULE := MTKBT

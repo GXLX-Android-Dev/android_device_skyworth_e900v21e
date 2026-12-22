@@ -4,10 +4,6 @@ on post-fs-data
     mkdir /data/vendor/wifi/wpa 0770 wifi wifi
     mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
 
-on property:dev.bootcomplete=1
-    insmod /vendor/lib/modules/wlan_mt76x8_sdio.ko
-    setprop wlan.driver.status ok
-
 service wpa_supplicant /vendor/bin/hw/wpa_supplicant \
     -iwlan0 -Dnl80211 -c/vendor/etc/wifi/wpa_supplicant.conf \
     -O/data/vendor/wifi/wpa/sockets \
