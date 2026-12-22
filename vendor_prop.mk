@@ -80,3 +80,13 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.lmk.critical=800 \
     ro.config.low_ram=true
 
+# ADB over network / debugging
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
+    ro.adb.secure=0
+
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.debuggable=1
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    service.adb.tcp.port=5555
+
