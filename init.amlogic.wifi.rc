@@ -1,4 +1,5 @@
 # Skyworth E900V21E WiFi init (MT7668NSR SDIO)
+
 on post-fs-data
     mkdir /data/vendor/wifi 0770 wifi wifi
     mkdir /data/vendor/wifi/wpa 0770 wifi wifi

@@ -102,17 +102,26 @@ service remotecfg5 /vendor/bin/remotecfg -c /vendor/etc/remote.cfg -t /vendor/et
     class main
     oneshot
 
-# MT7668NSR SDIO Bluetooth driver loader (from A7 init.amlogic.rc)
+# MT7668NSR SDIO Bluetooth driver loader.
+# libbluetooth_mtkbt sets this property when the BT HAL opens /dev/stpbt.
 service loadmtk /vendor/bin/insmod /vendor/lib/modules/btmtksdio.ko
+    class core
+    user root
+    group root
     disabled
     oneshot
+    seclabel u:r:vendor_init:s0
 
 service remtk /vendor/bin/rmmod /vendor/lib/modules/btmtksdio.ko
+    class core
+    user root
+    group root
     disabled
     oneshot
+    seclabel u:r:vendor_init:s0
 
-on property:bluetooth.btdriver.mtk=true
+on property:vendor.sys.mtkbtdriver=true
     start loadmtk
 
-on property:bluetooth.btdriver.mtk=false
+on property:vendor.sys.mtkbtdriver=false
     start remtk
