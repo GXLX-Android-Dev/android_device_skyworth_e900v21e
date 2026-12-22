@@ -1,4 +1,5 @@
 ifeq ($(TARGET_PRODUCT),aosp_e900v21e)
-LOCAL_PATH := $(call my-dir)
-include $(call all-makefiles-under,$(LOCAL_PATH))
+DEVICE_LOCAL_PATH := $(call my-dir)
+include $(DEVICE_LOCAL_PATH)/prebuilt/AerialLauncher/Android.mk
+include $(call all-makefiles-under,$(DEVICE_LOCAL_PATH))
 endif

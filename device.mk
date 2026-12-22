@@ -92,10 +92,6 @@ PRODUCT_COPY_FILES += \
     device/khadas/common/recovery/resize2fs:recovery/root/sbin/resize2fs \
     $(DEVICE_PATH)/recovery/sh:recovery/root/sbin/sh
 
-# Legacy GPS HAL backing android.hardware.gnss@1.0-service
-PRODUCT_PACKAGES += \
-    gps.amlogic
-
 # Health HAL
 PRODUCT_PACKAGES += \
     android.hardware.health@2.0-service.override \
@@ -109,3 +105,12 @@ PRODUCT_AAPT_CONFIG := xlarge hdpi xhdpi
 PRODUCT_AAPT_PREF_CONFIG := hdpi
 PRODUCT_TAGS += dalvik.gc.type-precise
 $(call inherit-product, frameworks/native/build/tablet-7in-hdpi-1024-dalvik-heap.mk)
+
+# Prebuilt launcher permissions
+PRODUCT_COPY_FILES += \
+    device/skyworth/e900v21e/prebuilt/privapp-permissions-e900v21e.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-e900v21e.xml
+
+# MT7668 SDIO WiFi root preload
+PRODUCT_PACKAGES += wifi_preload
+
+PRODUCT_PACKAGES += FileBrowser LatinIMEGoogleTvPrebuilt

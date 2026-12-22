@@ -4,17 +4,18 @@
 
 PRODUCT_DIR := e900v21e
 BOARD_COMPILE_ATV := true
+TARGET_BUILD_GOOGLE_ATV := true
 ANDROID_BUILD_TYPE := 32
 KERNEL_A32_SUPPORT := false
 PRODUCT_TYPE := tv
 
 $(call inherit-product, device/skyworth/e900v21e/vendor_prop.mk)
-$(call inherit-product, device/google/atv/products/atv_base.mk)
-$(call inherit-product, device/khadas/common/products/tv/product_tv.mk)
+$(call inherit-product, device/skyworth/e900v21e/product_tv.mk)
 $(call inherit-product, device/skyworth/e900v21e/device.mk)
 
-# core_amlogic.mk overrides PRODUCT_LOCALES to en_US; restore the full locale set.
+# Restore the full locale set and make Simplified Chinese the boot default.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
+PRODUCT_LOCALES := zh_CN $(PRODUCT_LOCALES)
 
 PRODUCT_NAME := aosp_e900v21e
 PRODUCT_DEVICE := e900v21e
@@ -72,5 +73,26 @@ endif
 
 BOARD_USES_USB_PM := true
 include device/khadas/common/software.mk
+# ATV target: keep AOSP TV orientation/Widevine defaults instead of tablet-only
+# software.mk branch defaults, and drop non-TV permission declarations.
+PRODUCT_PROPERTY_OVERRIDES := $(filter-out persist.sys.app.rotation=%,$(PRODUCT_PROPERTY_OVERRIDES))
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.sys.app.rotation=original \
+    media.amplayer.widevineenable=true
+PRODUCT_PACKAGES := $(filter-out libfwdlockengine,$(PRODUCT_PACKAGES))
+PRODUCT_COPY_FILES := $(filter-out \
+    frameworks/native/data/etc/tablet_core_hardware.xml:% \
+    frameworks/native/data/etc/android.software.freeform_window_management.xml:% \
+    frameworks/native/data/etc/android.software.sip.voip.xml:% \
+    frameworks/native/data/etc/android.software.sip.xml:% \
+    frameworks/native/data/etc/android.hardware.screen.portrait.xml:% \
+    frameworks/native/data/etc/android.hardware.location.gps.xml:% \
+    frameworks/native/data/etc/android.hardware.touchscreen.multitouch.xml:% \
+    frameworks/native/data/etc/android.hardware.touchscreen.multitouch.distinct.xml:% \
+    frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:% \
+    frameworks/native/data/etc/android.hardware.usb.accessory.xml:% \
+    , $(PRODUCT_COPY_FILES))
 $(call inherit-product, device/khadas/common/tb_detect.mk)
 include device/khadas/common/gpu/mali450-user-arm64.mk
+
+PRODUCT_PACKAGES += AerialLauncher

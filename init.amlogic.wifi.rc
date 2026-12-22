@@ -5,6 +5,14 @@ on post-fs-data
     mkdir /data/vendor/wifi/wpa 0770 wifi wifi
     mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
 
+# Power-cycle SDIO and load the MT7668 WiFi driver as root before the
+# framework asks the WiFi HAL (running as user wifi) to start.
+service wifi_preload /vendor/bin/wifi_preload
+    class main
+    user root
+    group system wifi net_raw net_admin
+    oneshot
+
 service wpa_supplicant /vendor/bin/hw/wpa_supplicant \
     -iwlan0 -Dnl80211 -c/vendor/etc/wifi/wpa_supplicant.conf \
     -O/data/vendor/wifi/wpa/sockets \

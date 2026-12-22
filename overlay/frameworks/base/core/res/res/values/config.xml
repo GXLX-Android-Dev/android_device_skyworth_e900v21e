@@ -52,5 +52,7 @@
 
     <!-- Remote server that can provide NTP responses. -->
     <string translatable="false" name="config_ntpServer">2.android.pool.ntp.org</string>
-    <string name="config_defaultIME" translatable="false">com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME</string>
+
+    <!-- Default to Android 9 night/dark mode (MODE_NIGHT_YES = 2). -->
+    <integer name="config_defaultNightMode">2</integer>
 </resources>
