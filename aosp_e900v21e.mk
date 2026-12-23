@@ -96,3 +96,5 @@ $(call inherit-product, device/khadas/common/tb_detect.mk)
 include device/khadas/common/gpu/mali450-user-arm64.mk
 
 PRODUCT_PACKAGES += AerialLauncher
+# ATV provisioning sets TV_USER_SETUP_COMPLETE so HOME key is not blocked.
+PRODUCT_PACKAGES += TvProvision

@@ -113,4 +113,4 @@ PRODUCT_COPY_FILES += \
 # MT7668 SDIO WiFi root preload
 PRODUCT_PACKAGES += wifi_preload
 
-PRODUCT_PACKAGES += FileBrowser LatinIMEGoogleTvPrebuilt
+PRODUCT_PACKAGES += FileBrowserPrebuilt LatinIMEGoogleTvPrebuilt
