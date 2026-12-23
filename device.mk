@@ -110,7 +110,4 @@ $(call inherit-product, frameworks/native/build/tablet-7in-hdpi-1024-dalvik-heap
 PRODUCT_COPY_FILES += \
     device/skyworth/e900v21e/prebuilt/privapp-permissions-e900v21e.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-e900v21e.xml
 
-# MT7668 SDIO WiFi root preload
-PRODUCT_PACKAGES += wifi_preload
-
 PRODUCT_PACKAGES += FileBrowserPrebuilt LatinIMEGoogleTvPrebuilt
