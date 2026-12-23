@@ -11,6 +11,7 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/init.amlogic.board.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.amlogic.board.rc \
     $(DEVICE_PATH)/init.amlogic.media.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.amlogic.media.rc \
     $(DEVICE_PATH)/init.amlogic.wifi.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.amlogic.wifi.rc \
+    $(DEVICE_PATH)/captive_portal_init.sh:$(TARGET_COPY_OUT_VENDOR)/bin/captive_portal_init.sh \
     $(DEVICE_PATH)/ueventd.amlogic.rc:$(TARGET_COPY_OUT_VENDOR)/ueventd.rc
 
 ifeq ($(AB_OTA_UPDATER),true)

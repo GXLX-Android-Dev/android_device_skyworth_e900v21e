@@ -125,3 +125,14 @@ on property:vendor.sys.mtkbtdriver=true
 
 on property:vendor.sys.mtkbtdriver=false
     start remtk
+
+service captive_portal_init /system/bin/sh /vendor/bin/captive_portal_init.sh
+    class core
+    user root
+    group root
+    oneshot
+    disabled
+    seclabel u:r:vendor_init:s0
+
+on property:sys.boot_completed=1
+    start captive_portal_init
